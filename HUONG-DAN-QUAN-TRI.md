@@ -51,6 +51,11 @@ Mọi thay đổi bấm **Xuất bản** sẽ lên website sau khoảng **1–2 
 ### Sửa số điện thoại, địa chỉ, email
 **Thông tin xưởng** → **Liên hệ và số liệu** → sửa → **Xuất bản**. Số Zalo để trống thì nút Zalo tự ẩn.
 
+### Khi bấm Xuất bản mà báo lỗi, không lưu được
+Thường do **mã truy cập GitHub của DecapBridge đã hết hạn** (mã hiện tại hết hạn **13/03/2027**).
+- Bài, ảnh, tác phẩm đã đăng **không mất**, website vẫn chạy bình thường cho khách xem.
+- Cách sửa (người làm kỹ thuật, khoảng 2 phút): tạo mã mới như bước 1 phần B, rồi vào decapbridge.com → site *dieu-khac-tran-sam* → cài đặt site → dán mã mới → lưu.
+
 ### Mẹo về ảnh
 - Chụp bằng điện thoại và tải lên thẳng là được: **website tự nén ảnh** cho nhẹ, không cần chỉnh cỡ trước.
 - Ảnh ngang hợp với ảnh đầu trang, ảnh bìa tin tức. Ảnh đứng hợp với khung vòm.

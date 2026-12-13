@@ -1,19 +1,29 @@
 # Trang quản trị: https://<tên-miền>/admin/
 #
-# ĐĂNG NHẬP BẰNG EMAIL / GOOGLE (DecapBridge): xem HUONG-DAN-QUAN-TRI.md, phần "Cài đặt một lần".
-# Sau khi tạo site trên DecapBridge, dashboard sinh ra một đoạn "backend:".
-# Dán đè đoạn đó lên khối backend bên dưới (giữ lại commit_messages).
-# Trong lúc chưa cài DecapBridge, trang quản trị vẫn đăng nhập được bằng tài khoản GitHub.
+# ĐĂNG NHẬP: chủ web và nhân viên đăng nhập bằng email/Google qua DecapBridge (PKCE).
+# Mời người dùng mới: decapbridge.com > site "dieu-khac-tran-sam" > Manage collaborators.
+# Token GitHub của DecapBridge hết hạn 13/03/2027: tạo token mới và dán vào DecapBridge trước ngày đó.
 backend:
-  name: github
+  name: git-gateway
   repo: khangtran02092003-spec/dieu-khac-tran-sam
   branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/4bd564fb-bda6-41a5-872f-418b48c03209/pkce
+  auth_token_endpoint: /sites/4bd564fb-bda6-41a5-872f-418b48c03209/token
+  gateway_url: https://gateway.decapbridge.com
   commit_messages:
-    create: 'Thêm {{collection}}: {{slug}}'
-    update: 'Sửa {{collection}}: {{slug}}'
-    delete: 'Xóa {{collection}}: {{slug}}'
-    uploadMedia: 'Tải ảnh {{path}}'
-    deleteMedia: 'Xóa ảnh {{path}}'
+    create: 'Thêm {{collection}}: {{slug}} - {{author-name}} <{{author-login}}>'
+    update: 'Sửa {{collection}}: {{slug}} - {{author-name}} <{{author-login}}>'
+    delete: 'Xóa {{collection}}: {{slug}} - {{author-name}} <{{author-login}}>'
+    uploadMedia: 'Tải ảnh {{path}} - {{author-name}} <{{author-login}}>'
+    deleteMedia: 'Xóa ảnh {{path}} - {{author-name}} <{{author-login}}>'
+
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
 
 # Chạy `npx decap-server` song song với `npm run dev` để sửa nội dung trên máy mà không cần đăng nhập.
 local_backend: true
