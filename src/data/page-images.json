@@ -1,0 +1,118 @@
+{
+  "hero": {
+    "image": "/images/phu-dieu-decor-14-960.webp",
+    "alt": "Mẫu phù điêu đất sét nhiều nhân vật đang hoàn thiện trong xưởng Trần Sâm",
+    "caption": "Phù điêu tích truyện nhóm người",
+    "captionMeta": "Mẫu đất sét tỷ lệ 1:1, trước khi đúc composite"
+  },
+  "museum": {
+    "image": "/images/bao-tang-02-960.webp",
+    "alt": "Bức phù điêu tường lịch sử ngoài trời, nhiều nhóm nhân vật, trước bồn hoa"
+  },
+  "categories": {
+    "phu-dieu": "/images/phu-dieu-decor-14-960.webp",
+    "phat-giao": "/images/phat-giao-03-573.webp",
+    "bao-tang": "/images/bao-tang-02-960.webp",
+    "chan-dung": "/images/chan-dung-07-655.webp",
+    "co-dien": "/images/phu-dieu-decor-10-538.webp",
+    "mo-hinh": "/images/nha-may-bia-03-960.webp",
+    "xuyen-sang": "/images/xuyen-sang-10-960.webp",
+    "noi-that": "/images/decor-11-960.webp",
+    "quan-co": "/images/quan-co-04-960.webp",
+    "mat-na": "/images/mat-na-02-960.webp"
+  },
+  "process": {
+    "b1": {
+      "image": "/images/phu-dieu-decor-06-960.webp",
+      "alt": "Sân vườn có mảng phù điêu gắn trên tường bao"
+    },
+    "b2": {
+      "image": "/images/quan-co-12-750.webp",
+      "alt": "Bảng phương án bộ quân cờ khổng lồ có ghi kích thước từng quân"
+    },
+    "b3": {
+      "image": "/images/phu-dieu-decor-13-811.webp",
+      "alt": "Thợ ngồi trước mẫu phù điêu hoa văn khổ lớn trong xưởng"
+    },
+    "b4": {
+      "image": "/images/phat-giao-16-960.webp",
+      "alt": "Các mảnh khuôn phù điêu xếp trong sân xưởng"
+    },
+    "b5": {
+      "image": "/images/phu-dieu-decor-34-960.webp",
+      "alt": "Mảng phù điêu composite trắng vừa đúc xong đặt trong xưởng"
+    },
+    "b6": {
+      "image": "/images/xuyen-sang-02-960.webp",
+      "alt": "Mô hình bánh sừng bò cỡ lớn đặt trên khung đỡ trong xưởng"
+    },
+    "b7": {
+      "image": "/images/phu-dieu-decor-41-960.webp",
+      "alt": "Tượng người cưỡi ngựa màu trắng đang xử lý bề mặt"
+    },
+    "b8": {
+      "image": "/images/quan-co-15-960.webp",
+      "alt": "Quân mã màu hồng vừa sơn, đặt cạnh kệ thùng sơn trong phòng sơn"
+    },
+    "b9": {
+      "image": "/images/quan-co-04-960.webp",
+      "alt": "Bộ cờ vua khổng lồ trắng đen đã lắp đặt trên sân cỏ công viên"
+    }
+  },
+  "about": {
+    "main": {
+      "image": "/images/phu-dieu-decor-11-899.webp",
+      "alt": "Thợ ngồi trước mảng phù điêu hoa văn trong xưởng"
+    },
+    "side": {
+      "image": "/images/phu-dieu-decor-20-960.webp",
+      "alt": "Cặp tượng cột người trắng đứng cạnh thợ trong xưởng"
+    },
+    "v1": {
+      "main": {
+        "image": "/images/phu-dieu-decor-11-899.webp",
+        "alt": "Thợ ngồi trước mảng mẫu phù điêu hoa văn khổ lớn trong xưởng"
+      },
+      "sub1": {
+        "image": "/images/quan-co-12-750.webp",
+        "alt": "Bảng phương án bộ quân cờ có ghi kích thước từng quân"
+      },
+      "sub2": {
+        "image": "/images/phu-dieu-decor-16-960.webp",
+        "alt": "Mẫu phù điêu nhiều nhân vật đang hoàn thiện"
+      }
+    },
+    "v2": {
+      "main": {
+        "image": "/images/xuyen-sang-01-960.webp",
+        "alt": "Mô hình bánh sừng bò cỡ lớn đang ráp trên khung trong nhà xưởng"
+      },
+      "sub1": {
+        "image": "/images/phat-giao-14-960.webp",
+        "alt": "Các mảng phù điêu đúc theo module xếp ngoài sân xưởng"
+      },
+      "sub2": {
+        "image": "/images/quan-co-11-960.webp",
+        "alt": "Quân cờ khổng lồ xếp hàng chờ vận chuyển"
+      }
+    },
+    "v3": {
+      "main": {
+        "image": "/images/mo-hinh-do-an-15-960.webp",
+        "alt": "Mô hình nồi lẩu có linh vật con cua vừa sơn màu xong trong xưởng"
+      },
+      "sub1": {
+        "image": "/images/quan-co-15-960.webp",
+        "alt": "Quân mã màu hồng vừa sơn cạnh kệ thùng sơn"
+      },
+      "sub2": {
+        "image": "/images/phu-dieu-decor-21-960.webp",
+        "alt": "Thợ ngồi cạnh cụm tượng xe ngựa phủ nhũ vàng"
+      }
+    }
+  },
+  "cta": {
+    "image": "/images/phu-dieu-decor-31-750.webp",
+    "alt": "Phù điêu hoa sen phủ nhũ vàng"
+  }
+}

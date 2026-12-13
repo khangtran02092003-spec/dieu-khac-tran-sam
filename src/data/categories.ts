@@ -1,3 +1,4 @@
+import pageImages from './page-images.json';
 export interface Category {
   slug: string;
   name: string;
@@ -175,3 +176,11 @@ export const materials = [
   { name: 'Nhũ vàng', text: 'Phủ nhũ hoặc mạ màu vàng cho tượng thờ, huy hiệu, phù điêu cần bắt sáng.' },
   { name: 'Composite xuyên sáng', text: 'Vỏ composite mỏng cho ánh đèn LED bên trong đi qua, biến mô hình thành đèn vào buổi tối.' },
 ];
+
+// Ảnh do chủ web chọn trong /admin (mục Ảnh trang) ghi đè ảnh mặc định ở trên.
+const pi = pageImages as { categories: Record<string, string>; process: Record<string, { image: string; alt?: string }> };
+for (const c of categories) if (pi.categories[c.slug]) c.cover = pi.categories[c.slug];
+process.forEach((st, i) => {
+  const o = pi.process['b' + (i + 1)];
+  if (o?.image) { st.image = o.image; st.alt = o.alt || st.title; }
+});

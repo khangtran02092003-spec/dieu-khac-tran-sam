@@ -4,3 +4,6 @@ dist/
 # Ảnh gốc tải từ Google Drive (147 MB) — chỉ dùng để sinh public/images, không đưa lên git
 _raw/
 .env
+# Ảnh tải lên qua /admin được nén lại mỗi lần build
+public/_up/
+src/data/upload-meta.json

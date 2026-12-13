@@ -1,5 +1,9 @@
 # Trang quản trị: https://<tên-miền>/admin/
-# Đăng nhập bằng tài khoản GitHub có quyền ghi vào repo bên dưới (xem README.md, mục "Trang quản trị").
+#
+# ĐĂNG NHẬP BẰNG EMAIL / GOOGLE (DecapBridge): xem HUONG-DAN-QUAN-TRI.md, phần "Cài đặt một lần".
+# Sau khi tạo site trên DecapBridge, dashboard sinh ra một đoạn "backend:".
+# Dán đè đoạn đó lên khối backend bên dưới (giữ lại commit_messages).
+# Trong lúc chưa cài DecapBridge, trang quản trị vẫn đăng nhập được bằng tài khoản GitHub.
 backend:
   name: github
   repo: khangtran02092003-spec/dieu-khac-tran-sam
@@ -22,6 +26,12 @@ logo_url: /brand/icon-512.png
 media_folder: public/uploads
 public_folder: /uploads
 
+# Tên file bài viết bỏ dấu tiếng Việt: "Phù điêu sen" -> "phu-dieu-sen"
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
 collections:
   - name: tin-tuc
     label: Tin tức
@@ -33,7 +43,7 @@ collections:
     summary: '{{title}} ({{date}})'
     fields:
       - { label: Tiêu đề, name: title, widget: string }
-      - { label: Ngày đăng, name: date, widget: datetime, date_format: 'DD/MM/YYYY', time_format: false, format: 'YYYY-MM-DD' }
+      - { label: Ngày giờ đăng, name: date, widget: datetime, date_format: 'DD/MM/YYYY', time_format: 'HH:mm', hint: 'Chọn giờ trong tương lai để hẹn giờ: bài tự lên web khi tới giờ (trễ tối đa khoảng 30 phút).' }
       - label: Chủ đề
         name: topic
         widget: select
@@ -89,6 +99,214 @@ collections:
   - name: cai-dat
     label: Thông tin xưởng
     files:
+      - name: anh-trang
+        label: Ảnh trang
+        file: src/data/page-images.json
+        description: 'Đổi ảnh cố định trên website: bấm mở từng mục, chọn ảnh mới, rồi bấm Xuất bản.'
+        fields:
+          - label: "Trang chủ: ảnh lớn đầu trang"
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Ảnh, name: image, widget: image, hint: 'Ảnh ngang, thấy rõ khối nổi. Nên rộng từ 2000px.' }
+              - { label: Mô tả ảnh, name: alt, widget: string, required: false }
+              - { label: Chú thích dòng 1, name: caption, widget: string, required: false, hint: 'Hiện ở góc phải ảnh, ví dụ tên tác phẩm.' }
+              - { label: Chú thích dòng 2, name: captionMeta, widget: string, required: false }
+          - label: "Trang chủ: ảnh khối Công trình bảo tàng"
+            name: museum
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Ảnh, name: image, widget: image }
+              - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+          - label: "Ảnh đại diện 10 dòng tác phẩm"
+            name: categories
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Phù điêu trang trí", name: phu-dieu, widget: image }
+              - { label: "Tượng & phù điêu Phật giáo", name: phat-giao, widget: image }
+              - { label: "Bảo tàng, tượng đài & huy hiệu", name: bao-tang, widget: image }
+              - { label: "Tượng chân dung", name: chan-dung, widget: image }
+              - { label: "Tượng cổ điển & thiên thần", name: co-dien, widget: image }
+              - { label: "Mô hình quảng cáo & linh vật", name: mo-hinh, widget: image }
+              - { label: "Mô hình xuyên sáng", name: xuyen-sang, widget: image }
+              - { label: "Nội thất & decor composite", name: noi-that, widget: image }
+              - { label: "Quân cờ khổng lồ", name: quan-co, widget: image }
+              - { label: "Mặt nạ & đạo cụ", name: mat-na, widget: image }
+          - label: "Ảnh 9 bước quy trình"
+            name: process
+            widget: object
+            collapsed: true
+            fields:
+              - label: "Bước 1: Tiếp nhận yêu cầu"
+                name: b1
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 2: Thiết kế bản vẽ"
+                name: b2
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 3: Tạo mẫu"
+                name: b3
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 4: Khuôn thạch cao"
+                name: b4
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 5: Đúc Composite"
+                name: b5
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 6: Ráp nối, gia cố"
+                name: b6
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 7: Hoàn thiện bề mặt"
+                name: b7
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 8: Sơn phủ, vẽ"
+                name: b8
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Bước 9: Kiểm tra, bàn giao"
+                name: b9
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+          - label: "Trang Về xưởng"
+            name: about
+            widget: object
+            collapsed: true
+            fields:
+              - label: "Ảnh lớn đầu trang"
+                name: main
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Ảnh vòm bên phải"
+                name: side
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Ảnh, name: image, widget: image }
+                  - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Giá trị cốt lõi 1"
+                name: v1
+                widget: object
+                collapsed: true
+                fields:
+                  - label: "Ảnh chính (khung vòm)"
+                    name: main
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+                  - label: "Ảnh nhỏ phía trên"
+                    name: sub1
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+                  - label: "Ảnh nhỏ phía dưới"
+                    name: sub2
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Giá trị cốt lõi 2"
+                name: v2
+                widget: object
+                collapsed: true
+                fields:
+                  - label: "Ảnh chính (khung vòm)"
+                    name: main
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+                  - label: "Ảnh nhỏ phía trên"
+                    name: sub1
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+                  - label: "Ảnh nhỏ phía dưới"
+                    name: sub2
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+              - label: "Giá trị cốt lõi 3"
+                name: v3
+                widget: object
+                collapsed: true
+                fields:
+                  - label: "Ảnh chính (khung vòm)"
+                    name: main
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+                  - label: "Ảnh nhỏ phía trên"
+                    name: sub1
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+                  - label: "Ảnh nhỏ phía dưới"
+                    name: sub2
+                    widget: object
+                    collapsed: true
+                    fields:
+                      - { label: Ảnh, name: image, widget: image }
+                      - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
+          - label: "Khối báo giá cuối trang: ảnh khung vòm"
+            name: cta
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Ảnh, name: image, widget: image, hint: 'Ảnh đứng, chi tiết đẹp. Chỉ hiện trên máy tính.' }
+              - { label: Mô tả ảnh, name: alt, widget: string, required: false, hint: 'Tả ngắn nội dung ảnh, giúp Google hiểu ảnh.' }
       - name: site
         label: Liên hệ và số liệu
         file: src/data/site.json

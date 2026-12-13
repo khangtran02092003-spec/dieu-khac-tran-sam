@@ -32,21 +32,20 @@ Mở http://localhost:4321. Muốn sửa nội dung trên máy qua giao diện q
 1. Đẩy thư mục này lên một repo GitHub.
 2. Vào Netlify → *Add new site* → *Import from Git* → chọn repo. Cấu hình build đã có sẵn trong `netlify.toml`.
 3. **Form báo giá:** Netlify Forms tự nhận hai form `bao-gia` và `bao-gia-nhanh` sau lần deploy đầu tiên. Vào *Site configuration → Forms → Form notifications* để cài email nhận thông báo khi có khách gửi.
-4. **Trang quản trị `/admin`:**
-   - Tạo OAuth App trên GitHub (*Settings → Developer settings → OAuth Apps*), callback URL là `https://api.netlify.com/auth/done`.
-   - Trên Netlify: *Site configuration → Access & security → OAuth → Install provider → GitHub*, dán Client ID và Secret.
-   - Người đăng bài cần tài khoản GitHub có quyền ghi vào repo.
+4. **Trang quản trị `/admin`:** chủ web đăng nhập bằng email hoặc Google qua DecapBridge. Cách cài và cách dùng: xem [HUONG-DAN-QUAN-TRI.md](HUONG-DAN-QUAN-TRI.md).
+   - Cách cũ (đăng nhập bằng GitHub): tạo OAuth App trên GitHub, callback `https://api.netlify.com/auth/done`, rồi trên Netlify vào *Site configuration → Access & security → OAuth → Install provider → GitHub*.
 5. Gắn tên miền riêng ở *Domain management*.
 
 ## Đăng bài và thêm tác phẩm
 
 Vào `https://<tên-miền>/admin/`:
-- **Tin tức:** tiêu đề, ngày, chủ đề, tóm tắt, ảnh bìa và nội dung. Đánh dấu *Bản nháp* nếu chưa muốn đăng.
+- **Tin tức:** tiêu đề, ngày, chủ đề, tóm tắt, ảnh bìa và nội dung. Đánh dấu *Bản nháp* nếu chưa muốn đăng. Đặt *Ngày giờ đăng* trong tương lai để hẹn giờ: bài bị ẩn tới lúc đó (`src/lib/posts.ts`), và workflow `.github/workflows/hen-gio-dang-bai.yml` gọi build hook Netlify (secret `NETLIFY_BUILD_HOOK`) khi có bài tới giờ.
 - **Tác phẩm:** chọn dòng tác phẩm, tải ảnh lên (ảnh đầu là ảnh đại diện). Bật *Hiện ở trang chủ* để đưa lên mục Tác phẩm tiêu biểu.
+- **Ảnh trang** (trong *Thông tin xưởng*): đổi ảnh lớn trang chủ, ảnh 10 dòng tác phẩm, ảnh 9 bước quy trình, ảnh trang Về xưởng và khối báo giá. Dữ liệu ở `src/data/page-images.json`.
 
 Mỗi lần lưu, Netlify tự build lại và website cập nhật sau khoảng 1–2 phút.
 
-**Ảnh tải qua `/admin`** được dùng nguyên bản. Nên nén trước cho nhẹ: ảnh ngang rộng khoảng 2000px, dưới 1 MB.
+**Ảnh tải qua `/admin`** được tự nén thành WebP nhiều cỡ mỗi lần build (`scripts/optimize-uploads.mjs`), nên tải ảnh điện thoại lên thẳng cũng được.
 
 ## Ảnh có sẵn
 

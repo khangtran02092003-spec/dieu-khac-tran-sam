@@ -5,13 +5,14 @@ import site from '../data/site.json';
 import Picture from './Picture.astro';
 import Icon from './Icon.astro';
 import { phones } from '../lib/contact';
+import pageImages from '../data/page-images.json';
 interface Props { title?: string; text?: string; preset?: string; image?: string; imageAlt?: string }
 const {
   title,
   text = 'Gửi cho xưởng ảnh không gian, kích thước hoặc ảnh mẫu bạn thích. Xưởng tư vấn phương án, gửi bản vẽ và báo giá để bạn duyệt trước khi sản xuất.',
   preset,
-  image = 'phu-dieu-decor-31',
-  imageAlt = 'Phù điêu hoa sen phủ nhũ vàng',
+  image = pageImages.cta.image,
+  imageAlt = pageImages.cta.alt,
 } = Astro.props;
 const href = preset ? `/lien-he/?loai=${preset}` : '/lien-he/';
 const zalo = site.zalo ? `https://zalo.me/${site.zalo.replace(/\D/g, '')}` : '';

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/posts';
 import Base from '../layouts/Base.astro';
 import RakingHero from '../components/RakingHero.astro';
 import Picture from '../components/Picture.astro';
@@ -12,6 +13,8 @@ import MapCard from '../components/MapCard.astro';
 import { categories, process, processTitle, processIntro, materials } from '../data/categories';
 import { phones, filled } from '../lib/contact';
 import site from '../data/site.json';
+import pageImages from '../data/page-images.json';
+const { hero, museum: museumImg } = pageImages;
 
 const works = (await getCollection('tac-pham')).sort((a, b) => a.data.order - b.data.order);
 // Mỗi dòng tác phẩm lấy một tác phẩm tiêu biểu (theo thứ tự dòng), tối đa 6
@@ -20,16 +23,16 @@ const featured = categories
   .filter((w): w is (typeof works)[number] => !!w)
   .slice(0, 6);
 const countBy = (slug: string) => works.filter((w) => w.data.category === slug).length;
-const posts = (await getCollection('tin-tuc', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const posts = (await getPublishedPosts()).slice(0, 3);
 const stats = site.stats.filter((s) => s.value);
 const museum = works.find((w) => w.id === 'cum-tuong-nha-trung-bay');
 ---
 <Base overlayHeader>
   <RakingHero
-    image="phu-dieu-decor-14"
-    alt="Mẫu phù điêu đất sét nhiều nhân vật đang hoàn thiện trong xưởng Trần Sâm"
-    caption="Phù điêu tích truyện nhóm người"
-    captionMeta="Mẫu đất sét tỷ lệ 1:1, trước khi đúc composite"
+    image={hero.image}
+    alt={hero.alt}
+    caption={hero.caption}
+    captionMeta={hero.captionMeta}
   />
 
   <!-- Giới thiệu ngắn -->
@@ -117,7 +120,7 @@ const museum = works.find((w) => w.id === 'cum-tuong-nha-trung-bay');
     <section class="section on-dark story" aria-labelledby="story-h">
       <div class="wrap grid12">
         <div class="s-img">
-          <Picture src="bao-tang-02" alt="Bức phù điêu tường lịch sử ngoài trời, nhiều nhóm nhân vật, trước bồn hoa" sizes="(max-width: 900px) 100vw, 60vw" ratio="4 / 3" />
+          <Picture src={museumImg.image} alt={museumImg.alt} sizes="(max-width: 900px) 100vw, 60vw" ratio="4 / 3" />
         </div>
         <div class="s-text">
           <span class="kicker">Công trình bảo tàng và di tích</span>

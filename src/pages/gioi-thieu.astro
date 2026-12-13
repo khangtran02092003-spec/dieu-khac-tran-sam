@@ -4,6 +4,9 @@ import PageHead from '../components/PageHead.astro';
 import Picture from '../components/Picture.astro';
 import CtaBand from '../components/CtaBand.astro';
 import site from '../data/site.json';
+import pageImages from '../data/page-images.json';
+const A = pageImages.about;
+const pic = (o: { image: string; alt: string }) => ({ src: o.image, alt: o.alt });
 const stats = site.stats.filter((s) => s.value);
 
 // Mỗi giá trị đi kèm ba ảnh thật: một ảnh chính khung vòm, hai ảnh phụ xếp lệch như mảng phù điêu ghép.
@@ -12,31 +15,19 @@ const values = [
     t: 'Kết hợp công nghệ và tay nghề thủ công',
     d: 'Từ bản vẽ thiết kế, sản phẩm được tạo mẫu bằng công nghệ in 3D hoặc gia công CNC trên phôi xốp. Kết hợp với kinh nghiệm và kỹ thuật của đội ngũ thợ lành nghề trong các công đoạn làm khuôn, đúc Composite và hoàn thiện sản phẩm.',
     q: 'Công nghệ hỗ trợ độ chính xác, tay nghề tạo nên chất lượng và tính thẩm mỹ.',
-    imgs: [
-      { src: 'phu-dieu-decor-11', alt: 'Thợ ngồi trước mảng mẫu phù điêu hoa văn khổ lớn trong xưởng' },
-      { src: 'quan-co-12', alt: 'Bảng phương án bộ quân cờ có ghi kích thước từng quân' },
-      { src: 'phu-dieu-decor-16', alt: 'Mẫu phù điêu nhiều nhân vật đang hoàn thiện' },
-    ],
+    imgs: [pic(A.v1.main), pic(A.v1.sub1), pic(A.v1.sub2)],
   },
   {
     t: 'Chú trọng kết cấu và độ bền sản phẩm',
     d: 'Mỗi sản phẩm được tính toán phương án chế tạo phù hợp với kích thước, hình dáng và mục đích sử dụng. Tùy theo yêu cầu, sản phẩm được chia thành nhiều phần để thuận tiện cho việc đúc, lắp ráp và vận chuyển.',
     q: 'Khung sắt gia cố bên trong được bố trí khi cần thiết nhằm tăng độ cứng và khả năng chịu lực.',
-    imgs: [
-      { src: 'xuyen-sang-01', alt: 'Mô hình bánh sừng bò cỡ lớn đang ráp trên khung trong nhà xưởng' },
-      { src: 'phat-giao-14', alt: 'Các mảng phù điêu đúc theo module xếp ngoài sân xưởng' },
-      { src: 'quan-co-11', alt: 'Quân cờ khổng lồ xếp hàng chờ vận chuyển' },
-    ],
+    imgs: [pic(A.v2.main), pic(A.v2.sub1), pic(A.v2.sub2)],
   },
   {
     t: 'Tỉ mỉ trong từng công đoạn hoàn thiện',
     d: 'Với đội ngũ thợ có nhiều năm kinh nghiệm, được đào tạo bài bản, mỗi sản phẩm đều trải qua các bước xử lý bề mặt, mài, trét, chà nhám và sơn vẽ hoàn thiện.',
     q: 'Chúng tôi chú trọng từng chi tiết nhỏ để đảm bảo hình dáng, màu sắc và chất lượng sản phẩm đạt yêu cầu trước khi bàn giao.',
-    imgs: [
-      { src: 'mo-hinh-do-an-15', alt: 'Mô hình nồi lẩu có linh vật con cua vừa sơn màu xong trong xưởng' },
-      { src: 'quan-co-15', alt: 'Quân mã màu hồng vừa sơn cạnh kệ thùng sơn' },
-      { src: 'phu-dieu-decor-21', alt: 'Thợ ngồi cạnh cụm tượng xe ngựa phủ nhũ vàng' },
-    ],
+    imgs: [pic(A.v3.main), pic(A.v3.sub1), pic(A.v3.sub2)],
   },
 ];
 ---
@@ -44,8 +35,8 @@ const values = [
   <PageHead title="Một xưởng làm bằng tay" lede="Điêu khắc Trần Sâm nhận làm phù điêu, tượng và mô hình theo yêu cầu. Từ một tấm ảnh mẫu hay một bức tường trống, xưởng đưa ý tưởng thành khối." crumbs={[{ href: '/gioi-thieu/', label: 'Về xưởng' }]} />
 
   <section class="wrap grid12 hero-img">
-    <div class="a"><Picture src="phu-dieu-decor-11" alt="Thợ ngồi trước mảng phù điêu hoa văn trong xưởng" ratio="4 / 3" sizes="(max-width: 900px) 100vw, 60vw" loading="eager" /></div>
-    <div class="b"><Picture class="arch" src="phu-dieu-decor-20" alt="Cặp tượng cột người trắng đứng cạnh thợ trong xưởng" ratio="3 / 4" sizes="(max-width: 900px) 50vw, 30vw" /></div>
+    <div class="a"><Picture src={A.main.image} alt={A.main.alt} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 60vw" loading="eager" /></div>
+    <div class="b"><Picture class="arch" src={A.side.image} alt={A.side.alt} ratio="3 / 4" sizes="(max-width: 900px) 50vw, 30vw" /></div>
   </section>
 
   <section class="wrap grid12 story" aria-labelledby="story-h">

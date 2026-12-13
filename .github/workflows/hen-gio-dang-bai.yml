@@ -1,0 +1,29 @@
+# Hẹn giờ đăng bài: mỗi 30 phút kiểm tra, nếu có bài tới giờ thì nhờ Netlify build lại web.
+# Cần một secret NETLIFY_BUILD_HOOK (Netlify > Site configuration > Build & deploy > Build hooks).
+name: Hẹn giờ đăng bài
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: due
+        run: node scripts/due-posts.mjs
+      - name: Build lại web
+        if: steps.due.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Chưa có secret NETLIFY_BUILD_HOOK"; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

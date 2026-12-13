@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../lib/posts';
 import site from '../../data/site.json';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export const GET: APIRoute = async ({ site: base }) => {
-  const posts = (await getCollection('tin-tuc', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const posts = (await getPublishedPosts());
   const items = posts.map((p) => {
     const url = new URL(`/tin-tuc/${p.id}/`, base).href;
     return `<item><title>${esc(p.data.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${p.data.date.toUTCString()}</pubDate><category>${esc(p.data.topic)}</category><description>${esc(p.data.excerpt)}</description></item>`;
