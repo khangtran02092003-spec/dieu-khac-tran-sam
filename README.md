@@ -27,23 +27,23 @@ npm run dev
 ```
 Mở http://localhost:4321. Muốn sửa nội dung trên máy qua giao diện quản trị, chạy thêm `npx decap-server` ở cửa sổ khác rồi mở http://localhost:4321/admin/.
 
-## Đưa lên mạng (Netlify, miễn phí)
+## Đưa lên mạng
 
-1. Đẩy thư mục này lên một repo GitHub.
-2. Vào Netlify → *Add new site* → *Import from Git* → chọn repo. Cấu hình build đã có sẵn trong `netlify.toml`.
-3. **Form báo giá:** Netlify Forms tự nhận hai form `bao-gia` và `bao-gia-nhanh` sau lần deploy đầu tiên. Vào *Site configuration → Forms → Form notifications* để cài email nhận thông báo khi có khách gửi.
-4. **Trang quản trị `/admin`:** chủ web đăng nhập bằng email hoặc Google qua DecapBridge. Cách cài và cách dùng: xem [HUONG-DAN-QUAN-TRI.md](HUONG-DAN-QUAN-TRI.md).
-   - Cách cũ (đăng nhập bằng GitHub): tạo OAuth App trên GitHub, callback `https://api.netlify.com/auth/done`, rồi trên Netlify vào *Site configuration → Access & security → OAuth → Install provider → GitHub*.
-5. Gắn tên miền riêng ở *Domain management*.
+Địa chỉ chính: **https://dieu-khac-tran-sam.com**, chạy trên **Hostinger**, tự build lại mỗi khi nhánh `main` trên GitHub có commit mới (khoảng 1 phút).
+
+1. **Hostinger** nối với repo GitHub này, lệnh build `npm run build`, thư mục `dist`.
+2. **Netlify** (`dieu-khac-tran-sam.netlify.app`) chỉ còn chuyển hướng 301 sang `.com` (xem `netlify.toml`). Có thể xóa dự án Netlify nếu không cần địa chỉ cũ.
+3. **Form báo giá:** gửi qua [FormSubmit](https://formsubmit.co) về email trong `src/data/site.json`. Lần gửi đầu tiên (hoặc sau khi đổi email), FormSubmit gửi thư kích hoạt tới email đó: bấm kích hoạt một lần.
+4. **Trang quản trị `/admin`:** chủ web đăng nhập bằng email hoặc Google qua DecapBridge. Cách cài và cách dùng: xem [HUONG-DAN-QUAN-TRI.md](HUONG-DAN-QUAN-TRI.md). CMS login URL trong DecapBridge phải là `https://dieu-khac-tran-sam.com/admin/index.html`.
 
 ## Đăng bài và thêm tác phẩm
 
 Vào `https://<tên-miền>/admin/`:
-- **Tin tức:** tiêu đề, ngày, chủ đề, tóm tắt, ảnh bìa và nội dung. Đánh dấu *Bản nháp* nếu chưa muốn đăng. Đặt *Ngày giờ đăng* trong tương lai để hẹn giờ: bài bị ẩn tới lúc đó (`src/lib/posts.ts`), và workflow `.github/workflows/hen-gio-dang-bai.yml` gọi build hook Netlify (secret `NETLIFY_BUILD_HOOK`) khi có bài tới giờ.
+- **Tin tức:** tiêu đề, ngày, chủ đề, tóm tắt, ảnh bìa và nội dung. Đánh dấu *Bản nháp* nếu chưa muốn đăng. Đặt *Ngày giờ đăng* trong tương lai để hẹn giờ: bài bị ẩn tới lúc đó (`src/lib/posts.ts`), và workflow `.github/workflows/hen-gio-dang-bai.yml` đẩy một commit rỗng khi có bài tới giờ để Hostinger build lại.
 - **Tác phẩm:** chọn dòng tác phẩm, tải ảnh lên (ảnh đầu là ảnh đại diện). Bật *Hiện ở trang chủ* để đưa lên mục Tác phẩm tiêu biểu.
 - **Ảnh trang** (trong *Thông tin xưởng*): đổi ảnh lớn trang chủ, ảnh 10 dòng tác phẩm, ảnh 9 bước quy trình, ảnh trang Về xưởng và khối báo giá. Dữ liệu ở `src/data/page-images.json`.
 
-Mỗi lần lưu, Netlify tự build lại và website cập nhật sau khoảng 1–2 phút.
+Mỗi lần lưu, Hostinger tự build lại và website cập nhật sau khoảng 1–2 phút.
 
 **Ảnh tải qua `/admin`** được tự nén thành WebP nhiều cỡ mỗi lần build (`scripts/optimize-uploads.mjs`), nên tải ảnh điện thoại lên thẳng cũng được.
 

@@ -1,25 +1,32 @@
 ---
 import { categories } from '../data/categories';
 import Icon from './Icon.astro';
+import site from '../data/site.json';
 interface Props { compact?: boolean; preset?: string }
 const { compact = false, preset } = Astro.props;
 const formName = compact ? 'bao-gia-nhanh' : 'bao-gia';
 const id = (s: string) => `${formName}-${s}`;
+// Yêu cầu báo giá gửi qua FormSubmit về email của xưởng (sửa email trong /admin > Thông tin xưởng).
+// Đổi email thì lần gửi đầu tiên FormSubmit gửi thư kích hoạt tới email mới: bấm kích hoạt một lần.
+const formAction = `https://formsubmit.co/${site.email}`;
+const thanksUrl = new URL('/cam-on/', Astro.site).href;
 const kinds = [...categories.map((c) => ({ v: c.slug, l: c.name })), { v: 'khac', l: 'Việc khác' }];
 ---
 <form
   class:list={['qf', { compact }]}
   name={formName}
   method="POST"
-  action="/cam-on/"
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+  action={formAction}
   enctype={compact ? undefined : 'multipart/form-data'}
   novalidate
   data-quote-form
 >
-  <input type="hidden" name="form-name" value={formName} />
-  <p class="sr-only"><label>Bỏ trống ô này <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <input type="hidden" name="_subject" value={compact ? 'Yêu cầu báo giá nhanh từ website' : 'Yêu cầu báo giá từ website'} />
+  <input type="hidden" name="_next" value={thanksUrl} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="nguon" value={formName} />
+  <p class="sr-only"><label>Bỏ trống ô này <input name="_honey" tabindex="-1" autocomplete="off" /></label></p>
 
   {!compact && (
     <fieldset class="kinds">

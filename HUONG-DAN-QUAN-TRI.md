@@ -65,7 +65,7 @@ Thường do **mã truy cập GitHub của DecapBridge đã hết hạn** (mã h
 
 ## Phần B. Cài đặt một lần (người làm kỹ thuật làm, khoảng 15 phút)
 
-Đăng nhập bằng email/Google dùng dịch vụ **DecapBridge** (bên thứ ba, tương thích Decap CMS). Cần làm **sau khi website đã lên mạng** (Netlify hoặc host tĩnh khác), vì phải khai báo đường dẫn trang quản trị.
+Đăng nhập bằng email/Google dùng dịch vụ **DecapBridge** (bên thứ ba, tương thích Decap CMS). Cần làm **sau khi website đã lên mạng** (hiện tại: Hostinger, địa chỉ https://dieu-khac-tran-sam.com), vì phải khai báo đường dẫn trang quản trị.
 
 1. **Tạo token GitHub** cho DecapBridge ghi nội dung vào kho mã:
    GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*
@@ -78,11 +78,8 @@ Thường do **mã truy cập GitHub của DecapBridge đã hết hạn** (mã h
 4. Dashboard sinh ra một đoạn cấu hình. Mở `public/admin/config.yml`, **thay khối `backend:`** bằng đoạn đó, giữ lại phần `commit_messages:`. Commit và push.
 5. Trong DecapBridge, tab **Manage collaborators** → nhập email chủ web → gửi lời mời. Chủ web mở email, đặt mật khẩu (hoặc chọn đăng nhập Google) là dùng được.
 6. Kiểm tra giá và giới hạn gói miễn phí của DecapBridge trên trang của họ trước khi dùng lâu dài.
-7. **Bật hẹn giờ đăng bài** (mục "Hẹn giờ đăng bài" ở phần A):
-   - Netlify → site → *Site configuration → Build & deploy → Build hooks* → **Add build hook** (tên tuỳ ý, nhánh `main`) → chép đường dẫn vừa tạo.
-   - GitHub → kho `dieu-khac-tran-sam` → *Settings → Secrets and variables → Actions* → **New repository secret**: tên `NETLIFY_BUILD_HOOK`, giá trị là đường dẫn vừa chép.
-   - Thử: tab *Actions* → *Hẹn giờ đăng bài* → **Run workflow**; Netlify sẽ build lại web.
-   - Tác vụ chạy mỗi 30 phút nhưng **chỉ build khi có bài vừa tới giờ**, nên không tốn phút build miễn phí của Netlify.
+7. **Hẹn giờ đăng bài** không cần cài thêm: tác vụ GitHub Actions *Hẹn giờ đăng bài* chạy mỗi 30 phút, khi có bài tới giờ thì đẩy một commit rỗng để Hostinger build lại. Thử: tab *Actions* → *Hẹn giờ đăng bài* → **Run workflow**, tích ô build lại → Hostinger cập nhật sau khoảng 1 phút.
+8. **Form báo giá** gửi về email xưởng qua FormSubmit. Lần đầu có khách gửi (hoặc sau khi đổi email trong *Liên hệ và số liệu*), Gmail nhận thư "Action Required" từ FormSubmit: bấm **Activate Form** một lần.
 
 Trong lúc chưa làm phần B, trang quản trị vẫn đăng nhập được bằng **tài khoản GitHub** có quyền ghi vào kho mã (cách cũ, xem README.md).
 
