@@ -1,14 +1,23 @@
-# Hẹn giờ đăng bài: mỗi 30 phút kiểm tra, nếu có bài tới giờ thì nhờ Netlify build lại web.
-# Cần một secret NETLIFY_BUILD_HOOK (Netlify > Site configuration > Build & deploy > Build hooks).
+# Hẹn giờ đăng bài: mỗi 30 phút kiểm tra; nếu có bài vừa tới giờ thì đẩy một commit rỗng
+# lên main. Hostinger thấy commit mới sẽ tự build lại dieu-khac-tran-sam.com (khoảng 1 phút).
 name: Hẹn giờ đăng bài
 
 on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build lại web ngay cả khi không có bài tới giờ'
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: hen-gio-dang-bai
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -21,9 +30,9 @@ jobs:
       - id: due
         run: node scripts/due-posts.mjs
       - name: Build lại web
-        if: steps.due.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
-        env:
-          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        if: steps.due.outputs.due == 'true' || inputs.force
         run: |
-          if [ -z "$HOOK" ]; then echo "Chưa có secret NETLIFY_BUILD_HOOK"; exit 1; fi
-          curl -fsS -X POST -d '{}' "$HOOK"
+          git config user.name "hen-gio-dang-bai[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Đăng bài hẹn giờ (build lại web)"
+          git push

@@ -21,3 +21,11 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Địa chỉ chính là dieu-khac-tran-sam.com (Hostinger, tự build từ GitHub).
+# Bản Netlify chỉ còn chuyển hướng để Google và khách không thấy hai bản trùng nhau.
+[[redirects]]
+  from = "https://dieu-khac-tran-sam.netlify.app/*"
+  to = "https://dieu-khac-tran-sam.com/:splat"
+  status = 301
+  force = true
