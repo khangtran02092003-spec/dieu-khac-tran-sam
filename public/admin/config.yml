@@ -29,8 +29,8 @@ auth:
 local_backend: true
 
 locale: vi
-site_url: https://dieu-khac-tran-sam.netlify.app
-display_url: https://dieu-khac-tran-sam.netlify.app
+site_url: https://dieu-khac-tran-sam.com
+display_url: https://dieu-khac-tran-sam.com
 logo_url: /brand/icon-512.png
 
 media_folder: public/uploads
