@@ -2,7 +2,7 @@
 
 Trang quản trị nằm ở **`https://<tên-miền>/admin/`**. Ở chân mọi trang cũng có dòng chữ nhỏ **Đăng nhập quản trị**.
 
-Mọi thay đổi bấm **Xuất bản** sẽ lên website sau khoảng **1–2 phút** (website tự build lại).
+Mọi thay đổi bấm **Công bố** sẽ lên website sau khoảng **1–2 phút** (website tự build lại).
 
 ---
 
@@ -17,27 +17,27 @@ Mọi thay đổi bấm **Xuất bản** sẽ lên website sau khoảng **1–2 
 1. Cột bên trái chọn **Tin tức** → bấm nút **tạo mới** ở đầu danh sách.
 2. Điền: *Tiêu đề*, *Ngày giờ đăng*, *Chủ đề*, *Tóm tắt* (1–2 câu), *Ảnh bìa*, *Nội dung*.
 3. Chưa muốn đăng, còn viết tiếp: bật **Bản nháp**.
-4. Bấm **Xuất bản** (góc trên phải) rồi xác nhận xuất bản ngay. Khoảng 1–2 phút sau bài hiện trên web.
+4. Bấm **Công bố** (nút xanh trên cùng) → **Công bố ngay**. Khoảng 1–2 phút sau bài hiện trên web.
 
 ### Hẹn giờ đăng bài
 1. Viết bài như trên, ở ô **Ngày giờ đăng** chọn ngày giờ **trong tương lai** (ví dụ 8:00 sáng thứ Hai tuần sau).
-2. Để tắt *Bản nháp*, bấm **Xuất bản** như bình thường.
+2. Để tắt *Bản nháp*, bấm **Công bố** như bình thường.
 3. Bài được lưu nhưng **ẩn khỏi web cho tới giờ hẹn**, rồi tự hiện (có thể trễ tối đa khoảng 30 phút).
-4. Muốn đổi giờ hay huỷ hẹn: mở lại bài, sửa ngày giờ hoặc bật *Bản nháp*, rồi **Xuất bản**.
+4. Muốn đổi giờ hay huỷ hẹn: mở lại bài, sửa ngày giờ hoặc bật *Bản nháp*, rồi **Công bố**.
 
 ### Thêm một tác phẩm
 1. Chọn **Tác phẩm** → bấm nút **tạo mới**.
 2. Chọn *Dòng tác phẩm*, điền tên, chất liệu, kích thước…
 3. Mục **Ảnh**: bấm *Thêm ảnh*, chọn ảnh từ máy. **Ảnh đầu tiên là ảnh đại diện.** Kéo thả để đổi thứ tự.
 4. Muốn tác phẩm hiện ở mục *Tác phẩm tiêu biểu* trên trang chủ: bật **Hiện ở trang chủ**.
-5. **Xuất bản**.
+5. **Công bố**.
 
 ### Đổi ảnh trên các trang (ảnh lớn trang chủ, ảnh quy trình, trang Về xưởng…)
 1. Chọn **Thông tin xưởng** → **Ảnh trang**.
 2. Bấm vào mục cần đổi để mở ra, ví dụ *Trang chủ: ảnh lớn đầu trang*.
 3. Bấm nút chọn ảnh dưới ảnh hiện tại → tải ảnh mới từ máy hoặc chọn ảnh đã có.
 4. Nên điền **Mô tả ảnh** (vài chữ tả nội dung ảnh, giúp Google tìm thấy).
-5. **Xuất bản**.
+5. **Công bố**.
 
 | Mục | Ảnh đó nằm ở đâu trên website |
 |---|---|
@@ -49,9 +49,9 @@ Mọi thay đổi bấm **Xuất bản** sẽ lên website sau khoảng **1–2 
 | Khối báo giá cuối trang | Ảnh trong khung vòm cạnh nút "Gửi yêu cầu báo giá" |
 
 ### Sửa số điện thoại, địa chỉ, email
-**Thông tin xưởng** → **Liên hệ và số liệu** → sửa → **Xuất bản**. Số Zalo để trống thì nút Zalo tự ẩn.
+**Thông tin xưởng** → **Liên hệ và số liệu** → sửa → **Công bố**. Số Zalo để trống thì nút Zalo tự ẩn.
 
-### Khi bấm Xuất bản mà báo lỗi, không lưu được
+### Khi bấm Công bố mà báo lỗi, không lưu được
 Thường do **mã truy cập GitHub của DecapBridge đã hết hạn** (mã hiện tại hết hạn **13/03/2027**).
 - Bài, ảnh, tác phẩm đã đăng **không mất**, website vẫn chạy bình thường cho khách xem.
 - Cách sửa (người làm kỹ thuật, khoảng 2 phút): tạo mã mới như bước 1 phần B, rồi vào decapbridge.com → site *dieu-khac-tran-sam* → cài đặt site → dán mã mới → lưu.
