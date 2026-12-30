@@ -22,14 +22,14 @@ Mọi thay đổi bấm **Công bố** sẽ lên website sau khoảng **1–2 ph
 ### Hẹn giờ đăng bài
 1. Viết bài như trên, ở ô **Ngày giờ đăng** chọn ngày giờ **trong tương lai** (ví dụ 8:00 sáng thứ Hai tuần sau).
 2. Để tắt *Bản nháp*, bấm **Công bố** như bình thường.
-3. Bài được lưu nhưng **ẩn khỏi web cho tới giờ hẹn**, rồi tự hiện (có thể trễ tối đa khoảng 30 phút).
+3. Bài được lưu nhưng **ẩn khỏi web cho tới giờ hẹn**, rồi tự hiện. Thường đúng giờ, nhưng đôi khi trễ vài tiếng vì lịch chạy của GitHub không đều. Bài cần lên đúng giờ thì tới giờ hãy kiểm tra lại web.
 4. Muốn đổi giờ hay huỷ hẹn: mở lại bài, sửa ngày giờ hoặc bật *Bản nháp*, rồi **Công bố**.
 
 ### Thêm một tác phẩm
 1. Chọn **Tác phẩm** → bấm nút **tạo mới**.
 2. Chọn *Dòng tác phẩm*, điền tên, chất liệu, kích thước…
 3. Mục **Ảnh**: bấm *Thêm ảnh*, chọn ảnh từ máy. **Ảnh đầu tiên là ảnh đại diện.** Kéo thả để đổi thứ tự.
-4. Muốn tác phẩm hiện ở mục *Tác phẩm tiêu biểu* trên trang chủ: bật **Hiện ở trang chủ**.
+4. Muốn tác phẩm hiện ở mục *Tác phẩm tiêu biểu* trên trang chủ: bật **Hiện ở trang chủ**. Mỗi dòng chỉ hiện 1 tác phẩm, là cái có *Thứ tự* nhỏ nhất trong số đã bật.
 5. **Công bố**.
 
 ### Đổi ảnh trên các trang (ảnh lớn trang chủ, ảnh quy trình, trang Về xưởng…)
@@ -78,7 +78,7 @@ Thường do **mã truy cập GitHub của DecapBridge đã hết hạn** (mã h
 4. Dashboard sinh ra một đoạn cấu hình. Mở `public/admin/config.yml`, **thay khối `backend:`** bằng đoạn đó, giữ lại phần `commit_messages:`. Commit và push.
 5. Trong DecapBridge, tab **Manage collaborators** → nhập email chủ web → gửi lời mời. Chủ web mở email, đặt mật khẩu (hoặc chọn đăng nhập Google) là dùng được.
 6. Kiểm tra giá và giới hạn gói miễn phí của DecapBridge trên trang của họ trước khi dùng lâu dài.
-7. **Hẹn giờ đăng bài** không cần cài thêm: tác vụ GitHub Actions *Hẹn giờ đăng bài* chạy mỗi 30 phút, khi có bài tới giờ thì đẩy một commit rỗng để Hostinger build lại. Thử: tab *Actions* → *Hẹn giờ đăng bài* → **Run workflow**, tích ô build lại → Hostinger cập nhật sau khoảng 1 phút.
+7. **Hẹn giờ đăng bài** không cần cài thêm: tác vụ GitHub Actions *Hẹn giờ đăng bài* chạy khi có bài được lưu và theo lịch, chờ sẵn nếu có bài sắp tới giờ trong 5,5 tiếng, tới giờ thì đẩy một commit rỗng để Hostinger build lại. Thử: tab *Actions* → *Hẹn giờ đăng bài* → **Run workflow**, tích ô build lại → Hostinger cập nhật sau khoảng 1 phút.
 8. **Form báo giá** gửi về email xưởng qua FormSubmit. Lần đầu có khách gửi (hoặc sau khi đổi email trong *Liên hệ và số liệu*), Gmail nhận thư "Action Required" từ FormSubmit: bấm **Activate Form** một lần.
 
 Trong lúc chưa làm phần B, trang quản trị vẫn đăng nhập được bằng **tài khoản GitHub** có quyền ghi vào kho mã (cách cũ, xem README.md).

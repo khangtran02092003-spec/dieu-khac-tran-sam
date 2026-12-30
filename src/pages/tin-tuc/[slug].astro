@@ -1,5 +1,4 @@
 ---
-import { render } from 'astro:content';
 import { getPublishedPosts } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
@@ -7,6 +6,8 @@ import NewsCard from '../../components/NewsCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import site from '../../data/site.json';
 import { imageUrl } from '../../lib/img';
+import { optimizeBody } from '../../lib/body';
+import { formatDate } from '../../lib/dates.mjs';
 
 export async function getStaticPaths() {
   const posts = (await getPublishedPosts());
@@ -14,9 +15,8 @@ export async function getStaticPaths() {
 }
 const { post, posts } = Astro.props as { post: any; posts: any[] };
 const d = post.data;
-const { Content } = await render(post);
 const more = posts.filter((p) => p.id !== post.id).slice(0, 3);
-const date = d.date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+const date = formatDate(d.date);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -36,7 +36,7 @@ const ld = {
       <p class="lede">{d.excerpt}</p>
     </header>
     <div class="wrap cover"><Picture src={d.cover} alt={d.coverAlt} sizes="(max-width: 1400px) 100vw, 1400px" loading="eager" fetchpriority="high" /></div>
-    <div class="wrap content"><div class="prose"><Content /></div></div>
+    <div class="wrap content"><div class="prose" set:html={optimizeBody(post.rendered?.html)} /></div>
   </article>
 
   {more.length > 0 && (

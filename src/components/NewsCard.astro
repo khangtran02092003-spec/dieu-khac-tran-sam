@@ -1,12 +1,13 @@
 ---
 import Picture from './Picture.astro';
+import { formatDate } from '../lib/dates.mjs';
 interface Props {
   post: { id: string; data: { title: string; date: Date; topic: string; excerpt: string; cover: string; coverAlt: string } };
   large?: boolean;
 }
 const { post, large = false } = Astro.props;
 const d = post.data;
-const date = d.date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+const date = formatDate(d.date);
 ---
 <article class:list={['news', { large }]}>
   <a href={`/tin-tuc/${post.id}/`} class="link">

@@ -17,7 +17,8 @@ let made = 0;
 
 for (const f of files) {
   const src = path.join(IN, f);
-  const base = f.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9-_]+/g, '-').toLowerCase();
+  // Giữ cả đuôi file trong tên để sen.jpg và sen.png không đè lên nhau
+  const base = f.replace(/[^a-zA-Z0-9-_]+/g, '-').toLowerCase();
   try {
     const img = sharp(src).rotate();
     const { width = 0, height = 0 } = await img.metadata().then((m) => (m.orientation >= 5 ? { width: m.height, height: m.width } : m));
