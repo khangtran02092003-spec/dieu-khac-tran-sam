@@ -1,10 +1,18 @@
-# Hẹn giờ đăng bài: mỗi 30 phút kiểm tra; nếu có bài vừa tới giờ thì đẩy một commit rỗng
-# lên main. Hostinger thấy commit mới sẽ tự build lại dieu-khac-tran-sam.com (khoảng 1 phút).
+# Hẹn giờ đăng bài: khi có bài tới giờ thì đẩy một commit rỗng lên main.
+# Hostinger thấy commit mới sẽ tự build lại dieu-khac-tran-sam.com (khoảng 1 phút).
+#
+# GitHub thường chạy lịch trễ vài tiếng, nên:
+# - Chạy cả khi có bài vừa được lưu, không chỉ theo lịch.
+# - Nếu có bài sẽ tới giờ trong 5,5 tiếng tới thì đứng chờ đúng giờ đó.
+# - Bài lỡ giờ vẫn được đăng ở lần chạy kế tiếp (xem scripts/due-posts.mjs).
 name: Hẹn giờ đăng bài
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths: ['src/content/tin-tuc/**']
   workflow_dispatch:
     inputs:
       force:
@@ -16,23 +24,58 @@ permissions:
   contents: write
 
 concurrency:
-  group: hen-gio-dang-bai
+  # Lần bấm tay "build lại" không phải xếp hàng sau lần đang chờ giờ đăng
+  group: hen-gio-dang-bai-${{ inputs.force && 'ngay' || 'cho' }}
   cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - id: due
-        run: node scripts/due-posts.mjs
-      - name: Build lại web
-        if: steps.due.outputs.due == 'true' || inputs.force
+      - name: Chờ tới giờ và build lại web
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           git config user.name "hen-gio-dang-bai[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --allow-empty -m "Đăng bài hẹn giờ (build lại web)"
-          git push
+          rebuild() {
+            git commit --allow-empty -m "$1"
+            git push origin HEAD:main
+          }
+
+          if [ "$FORCE" = "true" ]; then
+            rebuild "Build lại web (bấm tay)"
+            exit 0
+          fi
+
+          END=$(( $(date +%s) + 19800 ))   # đứng chờ tối đa 5,5 tiếng
+          while true; do
+            # Lấy bản mới nhất: chủ web có thể vừa đổi giờ, sửa hoặc xóa bài
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            OUT=$(node scripts/due-posts.mjs)
+            DUE=$(echo "$OUT" | sed -n 's/^due=//p')
+            NEXT=$(echo "$OUT" | sed -n 's/^next=//p')
+            NOW=$(date +%s)
+
+            if [ "$DUE" = "true" ]; then
+              rebuild "Đăng bài hẹn giờ (build lại web)" || sleep 10
+              [ "$NOW" -lt "$END" ] || exit 1
+              continue
+            fi
+            if [ -z "$NEXT" ] || [ $((NOW + NEXT)) -gt "$END" ]; then break; fi
+            echo "Bài kế tiếp còn $NEXT giây."
+            sleep $(( NEXT < 300 ? NEXT + 1 : 300 ))
+          done
+
+          # GitHub tự tắt lịch chạy nếu kho code 60 ngày không có thay đổi, nên giữ nhịp trước hạn đó
+          if [ $(( NOW - $(git log -1 --format=%ct) )) -gt $((45 * 86400)) ]; then
+            rebuild "Giữ lịch hẹn giờ hoạt động (build lại web)"
+          fi

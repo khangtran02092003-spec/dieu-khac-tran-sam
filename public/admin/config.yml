@@ -53,7 +53,7 @@ collections:
     summary: '{{title}} ({{date}})'
     fields:
       - { label: Tiêu đề, name: title, widget: string }
-      - { label: Ngày giờ đăng, name: date, widget: datetime, date_format: 'DD/MM/YYYY', time_format: 'HH:mm', hint: 'Chọn giờ trong tương lai để hẹn giờ: bài tự lên web khi tới giờ (trễ tối đa khoảng 30 phút).' }
+      - { label: Ngày giờ đăng, name: date, widget: datetime, format: 'YYYY-MM-DDTHH:mm:ssZ', date_format: 'DD/MM/YYYY', time_format: 'HH:mm', hint: 'Chọn giờ trong tương lai để hẹn giờ: bài tự lên web khi tới giờ, đôi khi trễ vài tiếng.' }
       - label: Chủ đề
         name: topic
         widget: select
@@ -102,7 +102,7 @@ collections:
         hint: 'Ảnh đầu tiên là ảnh đại diện.'
         field: { label: Ảnh, name: image, widget: image }
       - { label: Video (mp4), name: video, widget: file, required: false }
-      - { label: Hiện ở trang chủ, name: featured, widget: boolean, default: false, required: false }
+      - { label: Hiện ở trang chủ, name: featured, widget: boolean, default: false, required: false, hint: 'Mỗi dòng tác phẩm hiện 1 tác phẩm ở trang chủ. Bật nhiều cái cùng dòng thì cái có Thứ tự nhỏ nhất được hiện.' }
       - { label: Thứ tự (số nhỏ đứng trước), name: order, widget: number, value_type: int, default: 100, required: false }
       - { label: Câu chuyện tác phẩm, name: body, widget: markdown, required: false }
 
@@ -112,7 +112,7 @@ collections:
       - name: anh-trang
         label: Ảnh trang
         file: src/data/page-images.json
-        description: 'Đổi ảnh cố định trên website: bấm mở từng mục, chọn ảnh mới, rồi bấm Xuất bản.'
+        description: 'Đổi ảnh cố định trên website: bấm mở từng mục, chọn ảnh mới, rồi bấm Công bố.'
         fields:
           - label: "Trang chủ: ảnh lớn đầu trang"
             name: hero

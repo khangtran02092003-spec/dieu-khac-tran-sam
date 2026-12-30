@@ -17,11 +17,10 @@ import pageImages from '../data/page-images.json';
 const { hero, museum: museumImg } = pageImages;
 
 const works = (await getCollection('tac-pham')).sort((a, b) => a.data.order - b.data.order);
-// Mỗi dòng tác phẩm lấy một tác phẩm tiêu biểu (theo thứ tự dòng), tối đa 6
+// Mỗi dòng tác phẩm lấy một tác phẩm tiêu biểu (theo thứ tự dòng)
 const featured = categories
   .map((c) => works.find((w) => w.data.featured && w.data.category === c.slug))
-  .filter((w): w is (typeof works)[number] => !!w)
-  .slice(0, 6);
+  .filter((w): w is (typeof works)[number] => !!w);
 const countBy = (slug: string) => works.filter((w) => w.data.category === slug).length;
 const posts = (await getPublishedPosts()).slice(0, 3);
 const stats = site.stats.filter((s) => s.value);

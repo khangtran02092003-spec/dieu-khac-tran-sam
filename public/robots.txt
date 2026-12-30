@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://dieu-khac-tran-sam.com/sitemap-index.xml

@@ -1,0 +1,2 @@
+# Địa chỉ không tồn tại thì hiện trang lỗi của xưởng (Hostinger đọc file này)
+ErrorDocument 404 /404.html
